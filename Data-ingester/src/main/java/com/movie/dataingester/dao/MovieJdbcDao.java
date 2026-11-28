@@ -234,19 +234,19 @@ public class MovieJdbcDao {
     }
 
     @Transactional
-    public List<SemanticSearchResponse> getSearchResponse(float[] vector) {
+    public List<Movie> semanticSearch(float[] vector) {
         PGvector pGvector = new PGvector(vector);
-        List<SemanticSearchResponse> searchResponses = jdbcTemplate.query(SQlQueries.cosineSearchQuery,
+        List<Movie> searchResponses = jdbcTemplate.query(SQlQueries.cosineSearchQuery,
                 ps -> {
                     ps.setObject(1, pGvector);
-                    ps.setObject(2,pGvector);
+                    ps.setObject(2, pGvector);
 
                 },
-                (rs, rowNum) -> SemanticSearchResponse.builder()
+                (rs, rowNum) -> Movie.builder()
                         .id(rs.getLong("id"))
                         .original_title(rs.getString("original_title"))
-                        .genres(rs.getArray("genre") != null ?
-                                (String[]) rs.getArray("genre").getArray() : null )
+                        .genre(rs.getArray("genre") != null ?
+                                (String[]) rs.getArray("genre").getArray() : null)
                         .overview(rs.getString("overview"))
                         .cosineDistance(rs.getDouble("cosine_distance"))
                         .original_language(rs.getString("original_language"))
@@ -254,4 +254,29 @@ public class MovieJdbcDao {
         );
         return searchResponses;
     }
+
+    @Transactional
+    public Map<Long, Movie> fullTextSearch(String text) {
+        Map<Long, Movie> movieList = new LinkedHashMap<>();
+        jdbcTemplate.query(SQlQueries.ftsSearch,
+                ps -> {
+                    ps.setString(1, text);
+                    ps.setString(2, text);
+                },
+                (rs) -> {
+                    Movie movie
+                            = Movie.builder()
+                            .id(rs.getLong("id"))
+                            .original_title("original_title")
+                            .original_language("original_language")
+                            .genre(rs.getArray("genre") != null ? (String[]) rs.getArray("genre").getArray() : null)
+                            .overview(rs.getString("overview"))
+                            .relevance(rs.getDouble("relevance"))
+                            .build();
+                    movieList.put(movie.id(), movie);
+
+                });
+        return movieList;
+    }
+
 }

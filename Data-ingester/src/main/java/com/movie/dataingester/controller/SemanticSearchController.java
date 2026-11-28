@@ -1,8 +1,8 @@
 package com.movie.dataingester.controller;
 
 import com.movie.dataingester.dao.MovieJdbcDao;
-import com.movie.dataingester.model.SemanticSearchRequest;
-import com.movie.dataingester.model.SemanticSearchResponse;
+import com.movie.dataingester.model.Movie;
+import com.movie.dataingester.model.SearchRequestBody;
 import com.movie.dataingester.service.NomicTextEmbeddingService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,10 +25,10 @@ public class SemanticSearchController {
     private final MovieJdbcDao movieJdbcDao;
 
     @PostMapping("/semanticSearch")
-    public ResponseEntity<List<SemanticSearchResponse>>  searchMovies(@RequestBody(required = true) SemanticSearchRequest semanticSearchRequest){
+    public ResponseEntity<List<Movie>>  searchMovies(@RequestBody(required = true) SearchRequestBody semanticSearchRequest){
         log.info("Received the request for semantic search with semantic text {}", semanticSearchRequest.getSearchText());
         float[] searchVector = nomicTextEmbeddingService.createSearchVector(semanticSearchRequest.getSearchText());
-        List<SemanticSearchResponse> semanticSearchResponses = movieJdbcDao.getSearchResponse(searchVector);
+        List<Movie> semanticSearchResponses = movieJdbcDao.semanticSearch(searchVector);
         return ResponseEntity.of(Optional.ofNullable(semanticSearchResponses));
     }
 }

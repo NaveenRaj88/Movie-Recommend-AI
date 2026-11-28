@@ -89,4 +89,22 @@ public interface SQlQueries {
             ORDER BY me.embedding <=> CAST(? AS vector) ASC
             LIMIT 10;
             """;
+
+    String ftsSearch = """
+            SELECT
+                m.id,
+                m.original_title,
+                m.original_language,
+                m.genre,
+                m.overview,
+                ts_rank(
+                    m.search_vector,
+                    plainto_tsquery('english', ?)
+                ) AS relevance
+            FROM movies m
+            WHERE m.search_vector @@
+                  plainto_tsquery('english', ?)
+            ORDER BY relevance DESC
+            LIMIT 10;
+            """;
 }

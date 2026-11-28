@@ -123,8 +123,20 @@ public class MovieIngesterController {
         int runtime = RecordUtils.parseIntOrNull(csvRecord.get("runtime"));
         String tagline = RecordUtils.emptyToNull(csvRecord.get("tagline"));
 
-        Movie movie = new Movie(id, original_language, original_title, popularity, release_date,
-                vote_average, vote_count, genre, overview, revenue, runtime, tagline);
+        Movie movie = Movie.builder()
+                .id(id)
+                .original_language(original_language)
+                .original_title(original_title)
+                .popularity(popularity)
+                .release_date(release_date)
+                .vote_average(vote_average)
+                .vote_count(vote_count)
+                .genre(genre)
+                .overview(overview)
+                .revenue(revenue)
+                .runtime(runtime)
+                .tagline(tagline)
+                .build();
 
         if (!isValid()) {
             throw new IllegalArgumentException("Invalid movie data");

@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @RequiredArgsConstructor
-public class SemanticSearchRequest {
+public class SearchRequestBody {
 
     private String searchText;
 }

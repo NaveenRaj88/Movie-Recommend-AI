@@ -11,7 +11,7 @@ import java.util.*;
 @Builder
 public record Movie(long id, String original_language, String original_title, double popularity,
                     LocalDate release_date, double vote_average, long vote_count, String[] genre, String overview, long revenue,
-                    int runtime, String tagline) {
+                    int runtime, String tagline, Double cosineDistance, Double relevance) {
 
     private static final String NULL_SENTINEL = "<NULL>";
     private static final String DELIMITER = "|";
