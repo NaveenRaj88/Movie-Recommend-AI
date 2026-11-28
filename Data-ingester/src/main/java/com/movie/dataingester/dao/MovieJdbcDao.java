@@ -267,8 +267,8 @@ public class MovieJdbcDao {
                     Movie movie
                             = Movie.builder()
                             .id(rs.getLong("id"))
-                            .original_title("original_title")
-                            .original_language("original_language")
+                            .original_title(rs.getString("original_title"))
+                            .original_language(rs.getString("original_language"))
                             .genre(rs.getArray("genre") != null ? (String[]) rs.getArray("genre").getArray() : null)
                             .overview(rs.getString("overview"))
                             .relevance(rs.getDouble("relevance"))

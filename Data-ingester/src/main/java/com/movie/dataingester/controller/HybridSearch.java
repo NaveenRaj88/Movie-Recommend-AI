@@ -5,6 +5,7 @@ import com.movie.dataingester.dao.MovieJdbcDao;
 import com.movie.dataingester.model.Movie;
 import com.movie.dataingester.model.SearchRequestBody;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,6 +15,7 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
+@Slf4j
 @RequiredArgsConstructor
 @RestController
 public class HybridSearch {
@@ -24,6 +26,8 @@ public class HybridSearch {
 
     @PostMapping("/HybridMovieSearch")
     public ResponseEntity<List<Movie>> getMovieWithHybridSearch(@RequestBody SearchRequestBody requestBody) {
+
+        log.info("received the hybrid search request with text {}", requestBody.getSearchText());
         // fts search
         Map<Long, Movie> ftsMovieMap = movieJdbcDao.fullTextSearch(requestBody.getSearchText());
         //Semantic search
